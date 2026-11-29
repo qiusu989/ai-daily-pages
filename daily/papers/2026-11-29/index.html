@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜广推论文周报｜2026-11-29 · AI日报</title>
+<meta name="description" content="搜广推论文周报｜2026-11-29，AI日报历史归档。">
+<link rel="canonical" href="https://qiusu989.github.io/ai-daily-pages/daily/papers/2026-11-29/">
+<style>body{background:#f8f5ef;color:#24231f;font:1rem/1.8 system-ui,sans-serif;margin:2rem auto;max-width:66rem;padding:0 1rem}a{color:#9c4328;overflow-wrap:anywhere}pre,table{display:block;overflow:auto}img{max-width:100%}</style>
+</head><body><nav><a href="https://qiusu989.github.io/ai-daily-pages/">返回 AI日报</a></nav>
+<main><article><h1>搜广推论文周报｜2026-11-29</h1>
+<h2>与上周相比</h2>
+<ul>
+<li>本期新增：TS-GEAR（淘宝闪购生成式召回）、DCDN（精排比值特征交互）、Dual-purpose Semantic IDs（YouTube语义ID存储压缩）、weight coding（Pinterest权重编辑）、LazUnirec（阿里国际召回排序统一）、Zenith（TikTok直播精排扩容）、ELBO_TDS（Shopee时间漂移泛化）等进入候选，均为首期出现，尚无PDF核验。</li>
+<li>重大修订：MLE Agents 标记 material_update=true，摘要给出1097次实验、接受325次、最佳模型A/B提升搜索量0.23%，属本期版本更新；上期未收录该条，无法做差异对比。</li>
+<li>漏报补录：本期无 window_status=backfill 条目，不判定存在漏报。</li>
+<li>持续观察：CogRec、MMIntentFlow、NONSENSE、Variance-Optimal Counterfactual Policy Design、UrbanROI 在上一期报告中已出现，本期无实质新增事实，不重复展开；其中 CogRec、MMIntentFlow 仍无全文核验与线上A/B。</li>
+<li>检索缺口：Anthropic News、Gemini API Release Notes、Z.ai Release Notes、TSMC Latest News 四路解析失败，仅说明对应站点本期无原子事件入库，不能据此认定行业无更新。</li>
+<li>上期出现的 CQ-SID、SID-LLM、CADET、CLEAR、DNA、RecMem、out-of-rollout anchoring 等未进入本期候选，属本期未检出，不等同于撤销或行业无进展。</li>
+</ul>
+<h2>今日阅读顺序</h2>
+<ul>
+<li>P0｜生成式召回｜<a href="https://arxiv.org/abs/2611.12180">阿里巴巴｜TS-GEAR: Taobao Shangou GEnerative Ad Retrieval</a>：面向搜索广告的生成式召回工业框架，Geo-Semantic ID把可达性变为预测目标，GMPO以去重组奖励优化候选集合，摘要称已部署0.1B骨干、日服务超1.5亿查询，是本期最贴近电商广告召回落地的样本。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2611.27514">AI VK、Lomonosov Moscow State University｜DCDN｜Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</a>：用除法分支扩展DCNv2交叉层，线上替换后去掉手工比值特征、输入特征减少40.1%，并报告A/B互动指标提升，工程可复制性直接。</li>
+<li>P0｜生成式召回｜<a href="https://arxiv.org/abs/2607.24865">Google、YouTube｜Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in recommendation systems</a>：针对稠密embedding表内存墙，用分层量化语义ID兼顾协同身份与内容重构，摘要称已在大型视频平台排序与召回上线，是SID作为存储基础设施的代表。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2601.21285">字节跳动、NC State University、TikTok｜Zenith: Scaling up Ranking Models for Billion-scale Livestreaming Recommendation</a>：TikTok直播精排用SMoE统一特征交互与长序列编码扩容，线上A/B称观看会话与时长显著提升，贴近直播与短视频排序场景。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2611.29613">Pinterest, Inc.｜Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents</a>：Pinterest用LLM智能体直接编辑权重、免反向传播做快速评估，覆盖召回与排序多环节，展示LLM参与模型迭代的另一条路径。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2511.21032">Shopee、南洋理工大学、新加坡管理大学｜ELBO$_{\mathrm{TDS}}$: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems</a>：从概率目标出发设计模拟时间漂移的数据增强与自监督变分目标，摘要称已上线且人均GMV提升2.33%，面向精排周期漂移这一常见退化问题。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.32590">阿里巴巴｜LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation</a>：阿里国际将级联召回与排序统一到一个Transformer，用任务共享/私有参数、LoRA注意力与稀疏MoE缓解梯度冲突，涉及跨阶段协同。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.23910">Meta｜MLE Agents: Autonomous ML Engineering in Large-scale Recommendation Systems</a>：Meta在搜索排序器上让人在环MLE agent自动提出、实现、训练和评估改动，报告一轮1097个实验与最佳模型A/B提升，值得对照自身模型迭代流程。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.29462">University of Delhi、K.R. Mangalam University、National Institute of Technology Warangal｜MoR4Rec: Mixture-of-Recursion for Sequential Recommendation</a>：序列推荐按物品自适应分配递归深度，复杂交互多算、简单模式少算，三基准召回与NDCG均有提升，是精度与计算效率折中的可试方案。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2607.24402">京东、中国科学院大学网络空间安全学院、北京师范大学人工智能学院等｜CogRec: Structure-Cognitive Fast-and-Slow Reasoning for Generative Recommendation</a>：在SID层级结构上引入层内语义图与路由式快慢推理，为生成式召回的中间推理提供可读证据，但效果因数据集而异需自行验证。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.29094">Meta、University of Toronto｜HME-PFD: Heterogeneous Mixture-of-Experts Privileged Feature Distillation</a>：针对广告推荐特权特征蒸馏中覆盖不足与分布异构，把特权特征接入MoE路由动态分配专家，摘要称两个后点击转化任务优于基线。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.31175">Adobe Inc.、Adobe Research｜Needwise-HF｜Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions</a>：用固定选项类型化决策替代LLM生成式排序，摘要称效果持平强LLM排序器而成本与延迟更低，对对话推荐效率与可解释性有参考。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.31052">康卡斯特应用AI研究、卡内基梅隆大学｜From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization</a>：按交互频次分组用LLM合成交互做分组数据增强，并在整体NDCG约束下优化各组策略，面向长尾与冷启动稀疏问题。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.30648">Erasmus University Rotterdam｜MTL-MHOL: Predicting Online Conversions under Delayed Feedback and Data Sparsity</a>：模型无关的CVR预测框架，用时间分桶处理延迟反馈、辅助任务缓解稀疏，可插拔于MLP或DeepFM骨干，便于快速对照实验。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.20448">小红书｜MMIntentFlow: An Intent-Driven Real-Time Multimodal Search System with Image-Text Queries at Xiaohongshu</a>：小红书图文查询多模态搜索，用分层意图taxonomy统一召回与重排相关性准则，含意图感知对比学习与紧凑重排器，贴近多模态搜索场景。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.27910">Microsoft｜Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search</a>：以决策列存储问题答案向量构造可解释嵌入，相似度可精确分解、新增问题无需重编码，与稠密检索互补，适合关注可解释召回的读者。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2608.10535">华中科技大学｜MIJSR｜Multi Interests for Joint Search-Recommendation Modeling</a>：对搜索-推荐混合序列做多兴趣挖掘与自适应融合，从结构和语义两方面切分兴趣并结合多任务预测，涉及跨场景兴趣表征。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2611.09680">SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers</a>：给出SPLADE类稀疏检索器训练配方：控制logit分布、限制每位置词表发射、合并冗余词表项，针对训练不稳定这一实际痛点。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.28379">Amazon｜Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking</a>：免训练多样性感知多模态重排实证，比较开源与商用MLLM在多个Amazon数据集与工业视频数据上的条件性收益，结论偏经验但有场景参考。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.28604">合肥工业大学、同济大学｜MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation</a>：让交互与语义两个智能体结构化辩论并用证据检索支撑，再以辩论可靠性线索校准排序，关注多智能体推荐推理的可靠性。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2501.09493">华为、香港理工大学、香港城市大学｜CoRE｜Evaluating Conversational Recommender Systems via Large Language Models: A User-Centric Framework</a>：用LLM对12项用户体验因素逐项打分再经多角色辩论合成整体分，与人工评价较一致，可作对话推荐评测的补充口径。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2610.37228">中国科学技术大学｜AutoRSE: Evaluating LLM Agents as Recommendation Engineers for Self-Evolving Recommender Systems</a>：覆盖六个工业推荐任务系统评测LLM agent作为推荐工程师的轨迹表现，结论提示其多靠调参与集成而非算法创新，对评估agent实用边界有价值。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.31951">韩国科学技术院｜UF2O｜User-Adaptive Fusion of Multiple Foundation Models for Recommender Systems</a>：为每个基础模型维护独立推荐视图并按用户自适应融合分数，避免异构表示空间直接对齐，在四个数据集上称优于融合基线。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.32855">Etsy Inc.｜SIDECAR｜Speculative Decoding for Semantic-ID-Based Generative Recommendations</a>：面向SID生成式召回，用草案候选与树注意力一次打分并对未探索前缀给概率上界，可在预算内认证精确top-K，直击生成式召回质量与调用成本权衡。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.33036">University of Wisconsin–Madison、Northwestern University、University of California, Los Angeles等｜Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems</a>：在统一输出契约下比较八种UQ信号作为记录级监控器，发现方法排序随主干变化，对LLM推荐上线后的可靠性监控有提示意义。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.33628">杭州电子科技大学、网易云音乐｜CAMAR｜Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation</a>：音乐多域序列推荐用域不变/域特异解耦抑制负迁移，配合多模态语义ID补全冷启动域，摘要称公开与工业数据及在线A/B均有提升。</li>
+<li>P1｜LLM 增强与对话推荐｜<a href="https://arxiv.org/abs/2611.34407">华为｜Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy</a>：提出用户主动引导的信息发现任务，由语言模型控制器维护持久用户状态并协调检索与排序，附数据集与回放评测协议，属LLM增强推荐新任务范式。</li>
+<li>P1｜LLM 增强与对话推荐｜<a href="https://arxiv.org/abs/2611.28946">AISO Boost Ltd.、Aiso Research｜ChatGPT Can't Sell (And That's Probably a Good Thing): Buyer-Aligned AI Advice, the Sales-Representative Gap, and Evidence from Commercial Conversations</a>：分析AI助手与销售代理的目标差异，用历史对话、品牌监测与实地研究多源证据讨论买家对齐，对商家侧对话推荐设计有旁证价值。</li>
+<li>P1｜跨阶段协同与工业效率｜<a href="https://arxiv.org/abs/2203.06158">contextual ensemble learner｜Personalized Execution Time Optimization for Billion-Scale Scheduled Jobs</a>：面向含推荐候选预计算的亿级定时批任务做执行时间个性化优化，并引入跨场景协调缓解相互蚕食，分享四年工业部署经验。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.22353">密歇根州立大学｜NONSENSE: Non-Semantic Strings Expose Semanticity Gaps in Dense Retrieval</a>：仅优化稠密相似度即可构造无意义字符串取得高相似度，提示召回嵌入与评测需警惕高相似度不等于语义相关。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.33240">École Nationale Supérieure d’Art et de Design、Hassan II University of Casablanca｜Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers</a>：发现仅用最近活动的结构预测器即可接近最佳方法准确率，而LLM排序器在合理负例下接近随机，对离线评测协议设计有警示。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2609.38270">南洋理工大学｜VirusCascade: Hijacking Collaborative Reflection in LLM-Powered Recommender Agents</a>：提出反射洗白与协同反思劫持概念，给出黑盒定向推广攻击，用于理解LLM推荐智能体的攻击面与鲁棒性风险。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2508.07595">快手、北京大学｜Towards Comprehensible Recommendation with Large Language Model Fine-tuning</a>：提出 CURec 框架：先用推荐目标对 LLM 后训练，使其具备指令遵循与思维链推理能力；再用 LLM 生成与协同对齐的内容特征训练推荐模型，并以模型预测分数为奖励做强化学习微调，提升生成推荐理由的质量与可解释性。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2611.30156">香港浸会大学、深圳大学｜DivCDR｜Beyond Knowledge Transfer: How User Overlap Shapes Diversity in Cross-Domain Recommendation</a>：模型无关的推拉框架针对跨域用户重叠桥过窄与过响两个瓶颈，多数设置提升多样性且保持精度，适合跨域多样性调节参考。</li>
+<li>P2｜序列建模与兴趣表征｜<a href="https://arxiv.org/abs/2611.27826">代尔夫特理工大学、胡安卡洛斯国王大学｜GAD｜Graph Signal Generation via Graph-Aware Diffusion Models</a>：把前向加噪改为图上热扩散并在频域分配扩散率，推荐数据集上报告准确率提升，方法层面值得关注图信号补全与预测。</li>
+<li>P2｜评测与评估｜<a href="https://arxiv.org/abs/2606.12552">Université Paris-Saclay、Inria、CEA等｜Crossing the Validation Crisis: Cross-Validation Reduces Benchmarking Variance Surprisingly Well</a>：用多次交叉验证划分降低离线评测方差并量化虚拟数据增益，对控制离线指标波动、避免误判模型优劣有直接方法价值。</li>
+<li>P2｜评测与评估｜<a href="https://arxiv.org/abs/2611.24757">Microsoft、DeepL｜Variance-Optimal Counterfactual Policy Design for Sample-Efficient Online A/B Testing</a>：联合优化采样日志策略与控制变量以降低在线A/B方差并提升统计功效，适合实验平台方差缩减参考，但仅有模拟实验证据。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2611.32780">南洋理工大学｜C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems</a>：揭示多模态LLM推荐中压缩与跨模态一致内容获得过大影响的C2C偏置，并给出推理时攻击，对排序安全与鲁棒性评估有警示价值。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2611.31466">中佛罗里达大学人工智能研究所｜AdProducer: Towards Agentic Advertising Video Generation</a>：端到端智能体广告视频生成框架，从创意简报到成片并联合优化分镜级与视频级奖励，属广告内容生成而非召回排序。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2606.00125">University of Massachusetts Amherst、Dolby Laboratories、Adobe Research等｜E4SRec｜MusicRec: Audio, Lyrics, and Engagement Feature Enrichment for Music Recommendation</a>：把音频、歌词、LLM生成元数据与听完比例融入会话推荐并系统评测融合策略，适合音乐垂类内容特征增强参考。</li>
+<li>P2｜LLM 增强与对话推荐｜<a href="https://arxiv.org/abs/2611.32660">Bathys: Advancing Deep Search Agents</a>：深度搜索智能体的训练框架与上下文压缩下的多轮检索改写，与搜广推仅间接相关，可作为检索-验证流程的参考。</li>
+<li>P2｜出价与竞价机制｜<a href="https://arxiv.org/abs/2611.20180">美团、南洋理工大学、中国农业大学｜UrbanROI: Causal Modeling for Regional ROI Forecasting under POI Entry</a>：面向POI进入后的区域ROI因果预测，可支撑广告投放与商户入驻决策，与召回排序主链路距离较远。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2611.31259">广岛大学｜noise-augmented retrieve-and-rerank｜RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation</a>：食谱垂类问答数据集与噪声增强检索-重排模型，作为约束式检索与推荐评测资源有参考价值。</li>
+<li>P2｜评测与评估｜<a href="https://arxiv.org/abs/2605.07075">加州大学戴维斯分校、亚利桑那州立大学、摩根士丹利｜ModelLens: Finding the Best for Your Task from Myriads of Models</a>：在模型-数据集-指标三元组上学习性能隐空间，实现免评测的新模型新数据集排序，属模型选择辅助。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2511.02181">武汉理工大学、昆士兰大学｜KGBridge: Knowledge-Guided Prompt Learning for Non-overlapping Cross-Domain Recommendation</a>：无重叠用户跨域序列推荐，用知识图谱增强软提示与两阶段训练迁移知识，适合隐私隔离场景的跨域表征参考。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2611.34436">复旦大学｜MKGE｜Grounding User Preferences in Shared Multimodal Concepts for Recommendation</a>：从图像与标题归纳领域概念词表并把交互锚定到共享概念，累积跨物品语义证据，适合多模态兴趣表征与冷启动用户参考。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2611.34346">Johannes Kepler University Linz、Linz Institute of Technology｜JukeSim｜Music Similarity Estimation from Jukebox Embeddings</a>：用生成式音乐模型embedding估计内容相似度，面向无交互冷启动场景，与学习方法持平但计算开销更高。</li>
+</ul>
+<h2>生成式召回</h2>
+<h3>P0｜<a href="https://arxiv.org/abs/2611.12180">阿里巴巴｜TS-GEAR: Taobao Shangou GEnerative Ad Retrieval</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：阿里巴巴集团</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向淘宝闪购搜索广告的生成式召回框架TS-GEAR，用Geo-Semantic ID把商家标识拆为…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P0｜<a href="https://arxiv.org/abs/2607.24865">Google、YouTube｜Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in recommendation systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：YouTube、Google Deepmind</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 针对推荐系统稠密embedding表的Memory Wall问题，提出双用途语义ID，通过分层量化…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2607.24402">京东、中国科学院大学网络空间安全学院、北京师范大学人工智能学院等｜CogRec: Structure-Cognitive Fast-and-Slow Reasoning for Generative Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：中国科学院大学网络空间安全学院、北京师范大学人工智能学院、中国科学院信息工程研究所、京东、中国科学院自动化研究所</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 论文提出CogRec，把生成式推荐中的SID层级结构与层内语义图结合，通过Match、Latera…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.09680">SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：未披露</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 针对稀疏检索器训练不稳定、难收敛问题，提出SPLADE类编码器训练配方：控制logit分布、按位置…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>召回</h2>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.27910">Microsoft｜Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Microsoft</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 用决策列构建可解释嵌入：每列存储决策模型对自然语言问题的校准回答（是/否/未述），记录嵌入为问题答…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.31052">康卡斯特应用AI研究、卡内基梅隆大学｜From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：康卡斯特应用AI研究（Applied AI Research, Comcast）、卡内基梅隆大学计算机科学系</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 针对推荐系统长尾与冷启动物品交互稀疏导致的服务不足，按交互频次分组，用LLM生成合成交互做分组数据…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.20448">小红书｜MMIntentFlow: An Intent-Driven Real-Time Multimodal Search System with Image-Text Queries at Xiaohongshu</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：小红书</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向小红书图文查询的多模态搜索系统，用分层意图taxonomy统一召回与重排的相关性准则，离线ag…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2608.10535">华中科技大学｜MIJSR｜Multi Interests for Joint Search-Recommendation Modeling</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：华中科技大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 论文提出MIJSR框架，对搜索与推荐混合序列联合建模：先用对比学习对齐query与item表示，再…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.33628">杭州电子科技大学、网易云音乐｜CAMAR｜Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：杭州电子科技大学、网易云音乐</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出CAMAR多模态因果解耦框架用于音乐多域序列推荐：将用户表征拆分为域不变与域特异成分，配合域对…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.22353">密歇根州立大学｜NONSENSE: Non-Semantic Strings Expose Semanticity Gaps in Dense Retrieval</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：密歇根州立大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 论文提出黑盒优化框架 NONSENSE，仅通过最大化与查询的稠密相似度构造明显无意义的字符串，在七…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.32855">Etsy Inc.｜SIDECAR｜Speculative Decoding for Semantic-ID-Based Generative Recommendations</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Etsy Inc.</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向SID生成式推荐的推测解码方法SIDECAR：用近似草案候选与树注意力一次打分整棵草案，并对未…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2511.02181">武汉理工大学、昆士兰大学｜KGBridge: Knowledge-Guided Prompt Learning for Non-overlapping Cross-Domain Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：武汉理工大学、昆士兰大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向无重叠用户跨域序列推荐，提出KGBridge：用知识图谱增强的提示编码器把关系语义建模为软提示…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.34346">Johannes Kepler University Linz、Linz Institute of Technology｜JukeSim｜Music Similarity Estimation from Jukebox Embeddings</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Johannes Kepler University Linz、Linz Institute of Technology</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 论文提出JukeSim，用生成式音乐模型JukeBox产生的embedding估计音频内容相似度，…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2606.00125">University of Massachusetts Amherst、Dolby Laboratories、Adobe Research等｜E4SRec｜MusicRec: Audio, Lyrics, and Engagement Feature Enrichment for Music Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：University of Massachusetts Amherst、Dolby Laboratories、Adobe Research、Cisco Research</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 将音频与歌词嵌入、LLM生成的MGPHot语义元数据、听完比例三类信号融入E4SRec会话推荐框架…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.31259">广岛大学｜noise-augmented retrieve-and-rerank｜RecipeADQA: A User-aware Question-Answering Dataset for Multi-Constraint Recipe Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：广岛大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 构建由真实用户行为驱动的食谱推荐问答数据集 RecipeADQA，用 LLM 抽取偏好信号并映射到…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>跨阶段协同与工业效率</h2>
+<h3>P1｜<a href="https://arxiv.org/abs/2203.06158">contextual ensemble learner｜Personalized Execution Time Optimization for Billion-Scale Scheduled Jobs</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：未披露</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向亿级定时批任务（含推荐候选预计算）个性化执行时间优化，将学习排序与best time poli…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>序列建模与兴趣表征</h2>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.27826">代尔夫特理工大学、胡安卡洛斯国王大学｜GAD｜Graph Signal Generation via Graph-Aware Diffusion Models</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：代尔夫特理工大学、胡安卡洛斯国王大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出图感知扩散GAD，将前向加噪改为图上的热扩散，并在图傅里叶域提出MASS按频带分配扩散率、对齐…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>LLM 增强与对话推荐</h2>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.34407">华为｜Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：华为 2012 实验室</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出用户主动引导的信息发现任务 Agentic Waterfall Feed，并给出由语言模型控制…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.28946">AISO Boost Ltd.、Aiso Research｜ChatGPT Can't Sell (And That's Probably a Good Thing): Buyer-Aligned AI Advice, the Sales-Representative Gap, and Evidence from Commercial Conversations</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Aiso Research、AISO Boost Ltd.</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 研究 AI 助手与销售代理的目标差异（sales-representative gap），用历史…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.32660">Bathys: Advancing Deep Search Agents</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：未披露</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出Bathys 9B/27B深度搜索智能体及训练框架：可验证问题合成、SFT、KTO与CM-GS…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>出价与竞价机制</h2>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.20180">美团、南洋理工大学、中国农业大学｜UrbanROI: Causal Modeling for Regional ROI Forecasting under POI Entry</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：南洋理工大学、中国农业大学、美团</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出POI进入后的区域ROI预测新问题，用交互感知区域图建模POI竞争并构建处置/对照图做因果预测…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>评测与评估</h2>
+<h3>P2｜<a href="https://arxiv.org/abs/2606.12552">Université Paris-Saclay、Inria、CEA等｜Crossing the Validation Crisis: Cross-Validation Reduces Benchmarking Variance Surprisingly Well</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Université Paris-Saclay、Inria、CEA、Probabl</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 针对基准评测中测试样本有限导致性能估计不稳的“验证危机”，论文提出用多次交叉验证划分降低评测方差，…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2605.07075">加州大学戴维斯分校、亚利桑那州立大学、摩根士丹利｜ModelLens: Finding the Best for Your Task from Myriads of Models</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：加州大学戴维斯分校、亚利桑那州立大学、摩根士丹利</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 针对开放模型生态中新模型与新数据集无先验记录的问题，提出ModelLens，在模型—数据集—指标三…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.24757">Microsoft、DeepL｜Variance-Optimal Counterfactual Policy Design for Sample-Efficient Online A/B Testing</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Microsoft、DeepL</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向在线A/B测试的高方差问题，联合优化动作级采样日志策略与控制变量，基于成对离策略评估推导方差最…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>精排与排序</h2>
+<h3>P0｜<a href="https://arxiv.org/abs/2611.27514">AI VK、Lomonosov Moscow State University｜DCDN｜Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：AI VK、Lomonosov Moscow State University</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出DCDN，在DCNv2式交叉层中加入除法分支，同时学习乘积、比值及混合交互，并用Laurent…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P0｜<a href="https://arxiv.org/abs/2511.21032">Shopee、南洋理工大学、新加坡管理大学｜ELBO$_{\mathrm{TDS}}$: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Shopee、南洋理工大学、新加坡管理大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 针对推荐系统时间分布漂移导致的泛化退化问题，提出概率框架ELBO_TDS：先设计模拟真实时变因素的…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P0｜<a href="https://arxiv.org/abs/2611.29613">Pinterest, Inc.｜Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Pinterest, Inc.</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出weight coding：由LLM智能体检查模型结构与参数、提出假设并直接编辑权重，配合缓存…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P0｜<a href="https://arxiv.org/abs/2601.21285">字节跳动、NC State University、TikTok｜Zenith: Scaling up Ranking Models for Billion-scale Livestreaming Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：NC State University、TikTok、ByteDance</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出 Zenith 可扩展精排架构，以 SMoE 作为特征交互与长序列编码的共同扩容机制，配合 P…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2610.37228">中国科学技术大学｜AutoRSE: Evaluating LLM Agents as Recommendation Engineers for Self-Evolving Recommender Systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：中国科学技术大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出AutoRSE评测框架，覆盖六个工业级推荐任务，对三种前沿LLM在三种agent框架下做大规模…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.28379">Amazon｜Beyond Relevance: An Empirical Study of Multimodal LLMs for Diversity-Aware Recommendation Reranking</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Amazon</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出免训练、多样性感知的多模态重排框架，融合商品图像、文本元数据与用户交互历史，用开源与商用MLL…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2501.09493">华为、香港理工大学、香港城市大学｜CoRE｜Evaluating Conversational Recommender Systems via Large Language Models: A User-Centric Framework</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：香港理工大学、华为诺亚方舟实验室、香港城市大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出基于LLM的对话推荐系统评估框架CoRE：先用LLM作为评估器对12项用户体验因素逐项打分，再…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.29094">Meta、University of Toronto｜HME-PFD: Heterogeneous Mixture-of-Experts Privileged Feature Distillation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Meta、University of Toronto</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向广告推荐的特权特征蒸馏（PFD）中特权特征覆盖不足、分布异构的问题，提出HME-PFD，将特权…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.32590">阿里巴巴｜LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：阿里巴巴国际数字商业集团</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 面向多场景工业推荐，将原本级联的召回与排序统一到一个Transformer框架，通过任务共享/私有…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.33240">École Nationale Supérieure d’Art et de Design、Hassan II University of Casablanca｜Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：École Nationale Supérieure d’Art et de Design (ENSAD)、Hassan II University of Casablanca</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 研究教育推荐系统与0.5–7B开放权重LLM排序器的离线评测：在5个平台8个公开数据集、两种协议下…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.28604">合肥工业大学、同济大学｜MADRec: Reliable Multi-Agent Reasoning with Evidence-Grounded Debate for Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：合肥工业大学、同济大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 该论文提出多智能体框架 MADRec，让交互智能体与语义智能体通过结构化辩论给出推荐判断，并用证据…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.23910">Meta｜MLE Agents: Autonomous ML Engineering in Large-scale Recommendation Systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Meta Platforms</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 该文构建人在环的MLE agent，在大规模搜索排序器上自动提出、实现、训练并评估模型改动，用并行…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.30648">Erasmus University Rotterdam｜MTL-MHOL: Predicting Online Conversions under Delayed Feedback and Data Sparsity</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Erasmus University Rotterdam</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出模型无关的MTL-MHOL框架做CVR预测，用时间分桶处理延迟反馈，并以辅助任务多任务学习缓解…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.29462">University of Delhi、K.R. Mangalam University、National Institute of Technology Warangal｜MoR4Rec: Mixture-of-Recursion for Sequential Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：University of Delhi、K.R. Mangalam University、National Institute of Technology Warangal</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出MoR4Rec序列推荐框架，用共享Transformer骨干配合学习路由，为每个物品自适应分配…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.31175">Adobe Inc.、Adobe Research｜Needwise-HF｜Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：Adobe Research、Adobe Inc.</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出免生成的对话推荐方法 Needwise：用对固定选项的类型化问题取代 LLM 生成式排序，把用…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2508.07595">快手、北京大学｜Towards Comprehensible Recommendation with Large Language Model Fine-tuning</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：北京大学、快手</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出 CURec 框架：先用推荐目标对 LLM 后训练，使其具备指令遵循与思维链推理能力；再用 L…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.33036">University of Wisconsin–Madison、Northwestern University、University of California, Los Angeles等｜Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：University of Wisconsin–Madison、Northwestern University、University of California, Los Angeles、The University of North Carolina at Chapel Hill</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出固定排序基准，在统一输出契约下评测八种异构UQ信号作为记录级监控器，覆盖四个推荐数据集和两个L…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2611.31951">韩国科学技术院｜UF2O｜User-Adaptive Fusion of Multiple Foundation Models for Recommender Systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：韩国科学技术院（KAIST）</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出UF2O，将多个基础模型的推荐贡献建模为用户特定：为每个基础模型维护独立推荐视图，并按用户自适…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P1｜<a href="https://arxiv.org/abs/2609.38270">南洋理工大学｜VirusCascade: Hijacking Collaborative Reflection in LLM-Powered Recommender Agents</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：南洋理工大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 研究 LLM 智能体推荐系统中协同反思机制的安全漏洞，提出反射洗白与协同反思劫持概念，并给出黑盒定…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.31466">中佛罗里达大学人工智能研究所｜AdProducer: Towards Agentic Advertising Video Generation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：中佛罗里达大学人工智能研究所</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出端到端智能体广告视频生成框架，用多模态智能体检索产品信息并生成卖点驱动的分镜，引导冻结的视频生…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.30156">香港浸会大学、深圳大学｜DivCDR｜Beyond Knowledge Transfer: How User Overlap Shapes Diversity in Cross-Domain Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：香港浸会大学、深圳大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 研究跨域推荐中用户重叠桥对多样性的影响，指出桥过窄与过响两个瓶颈，提出模型无关的DivCDR推拉框…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.32780">南洋理工大学｜C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：南洋理工大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 论文指出多模态LLM推荐中的压缩与跨模态融合会形成C2C偏置，使压缩后显著且跨模态一致的内容在候选…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h3>P2｜<a href="https://arxiv.org/abs/2611.34436">复旦大学｜MKGE｜Grounding User Preferences in Shared Multimodal Concepts for Recommendation</a></h3>
+<p><strong>论文、机构与场景</strong></p>
+<ul>
+<li><strong>机构：复旦大学</strong></li>
+<li>作者：未单列</li>
+<li>来源：未单列</li>
+<li>场景：未披露</li>
+<li><strong>论文主要内容：</strong> 提出MKGE多模态知识图谱框架，从商品图像与标题归纳领域自适应概念词表，把用户交互历史锚定到共享概…</li>
+</ul>
+<p><strong>主要创新或优化点</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>核心方法</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>关键结果</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>收益归因</strong></p>
+<ul>
+<li>主要：未核实</li>
+<li>次要：未核实</li>
+</ul>
+<p><strong>与你的关联</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<p><strong>风险或局限</strong></p>
+<ul>
+<li>未披露</li>
+</ul>
+<h2>本周 Top 论文</h2>
+<ul>
+<li><strong>TS-GEAR: Taobao Shangou GEnerative Ad Retrieval</strong>：搜索广告生成式召回的工业框架，把商家可达性编码进Geo-Semantic ID并用去重组奖励优化候选集合，摘要称已服务超1.5亿日查询，是本期最贴近电商广告召回落地的一条。</li>
+<li><strong>Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</strong>：以除法分支扩展交叉层，线上替换后去掉手工比值特征、输入特征减少40.1%，A/B指标提升，工程可复制性强且改动边界清晰。</li>
+<li><strong>Zenith: Scaling up Ranking Models for Billion-scale Livestreaming Recommendation</strong>：直播精排用SMoE统一特征交互与长序列编码扩容，并给出线上观看指标提升，贴近短视频/直播排序主场景。</li>
+<li><strong>Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in recommendation systems</strong>：把语义ID用作embedding存储与内容重构的双用途基础设施，摘要称已在排序与召回上线，为SID提供存储与I/O视角。</li>
+<li><strong>ELBO$_{\mathrm{TDS}}$: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems</strong>：针对时间分布漂移给出数据增强加自监督变分目标的概率框架，摘要称已上线且人均GMV提升2.33%，问题普遍、可行性较高。</li>
+</ul>
+<h2>本周方法趋势</h2>
+<ul>
+<li>生成式召回从SID分词语义化转向“可认证、可预算”：精确top-K认证、草案加速与可达性约束同时出现，代价与质量被显式权衡。</li>
+<li>精排扩容路径分叉：一路用MoE/稀疏专家扩大容量并统一长序列编码，一路用数据增强与变分目标对抗时间漂移，都更关注线上周期稳定性而非单纯离线AUC。</li>
+<li>LLM开始直接介入模型开发闭环：智能体编辑权重或自动跑实验成为独立议题，同时出现对其“多靠调参与集成、少算法创新”的实证质疑。</li>
+<li>语义ID的角色从召回token扩展为存储与表征基础设施，与embedding压缩、冷启动多模态ID、跨域解耦等方向汇流。</li>
+<li>评测与安全侧同步升温：离线评测方差、漏斗校准、稠密检索高相似度不等于语义相关、多模态LLM重排偏置与智能体劫持攻击均有新证据。</li>
+</ul>
+<h2>下周观察</h2>
+<ul>
+<li>TS-GEAR、DCDN、Zenith、ELBO_TDS 等自报上线的工作是否补充分流比例、置信区间与单模块在线拆解。</li>
+<li>Dual-purpose Semantic IDs 与 weight coding 是否给出同一离线表征被多个线上模型复用的证据，以区分基础表征与系统级联。</li>
+<li>MLE Agents 与 Weight Coding 两条LLM驱动迭代路线是否出现同预算下与常规调参的横向对照。</li>
+<li>生成式召回SID推理工作（SIDECAR等）是否报告同beam预算下的召回-延迟曲线，而非单一速度数字。</li>
+<li>检索缺口续跟：Anthropic News、Gemini API Release Notes、Z.ai Release Notes、TSMC Latest News 恢复解析后确认是否存在相关工程发布。</li>
+</ul>
+<h2>本周最值得做的实验</h2>
+<h3>语义ID离线压缩后对排序与召回共用表征的影响</h3>
+<ul>
+<li>假设：用分层量化把稠密embedding压成离散语义ID、并按需轻量解码近似还原，可在存储与I/O下降时保持或接近原稠密embedding的召回与排序指标。</li>
+<li>Control：现有稠密embedding表直接参与召回与排序打分。</li>
+<li>Treatment：保持上游特征与训练数据不变，将物品embedding替换为离散语义ID加轻量解码近似值。</li>
+<li>保持变量：相同训练数据与曝光划分、相同候选集与特征口径、相同评测用户与时间窗、相同训练预算。</li>
+<li>离线指标：Recall@K与NDCG@K；AUC/GAUC；embedding存储占用与每请求I/O量；解码近似误差</li>
+<li>线上 Guardrail：线上CTR/GMV不回退；长尾物品曝光份额不下降；p99延迟与内存占用不超预算</li>
+</ul>
+<h3>比值分支交叉层替换DCNv2并移除手工比值特征</h3>
+<ul>
+<li>假设：在交叉层加入除法分支学习乘、比值及混合交互后，可去掉手工比值特征而保持或提升精排效果。</li>
+<li>Control：DCNv2交叉层加手工比值特征的现有精排模型。</li>
+<li>Treatment：替换为含除法分支的交叉层，移除手工比值特征，其余结构与训练配置不变。</li>
+<li>保持变量：相同训练数据与曝光划分、相同候选集与特征、相同评测用户与时间窗、相同训练预算与早停口径。</li>
+<li>离线指标：AUC/GAUC；分组指标（新老用户、冷热物品）；输入特征数量与训练/推理耗时</li>
+<li>线上 Guardrail：线上点赞、分享等互动指标不回退；p99延迟不增加；特征管道变更可回滚</li>
+</ul>
+<h3>LLM智能体直接编辑权重替代部分反向传播迭代</h3>
+<ul>
+<li>假设：在固定结构与评估反馈下，由LLM智能体提出假设并直接编辑权重、用缓存引擎做快速前向评估，可在有限编辑次数内改善召回或排序目标指标。</li>
+<li>Control：常规梯度训练与人工调参的现有召回/排序模型迭代流程。</li>
+<li>Treatment：在同一模型基座上由智能体直接编辑权重，按同一评估协议筛选编辑。</li>
+<li>保持变量：相同评估数据与候选集、相同指标口径、相同编辑轮次预算、相同基线checkpoint。</li>
+<li>离线指标：Recall@10等召回指标；AUC/GAUC；每轮编辑的前向评估耗时</li>
+<li>线上 Guardrail：线上主指标不回退；模型输出分布与线上服务延迟不异常；编辑可审计且可回滚</li>
+</ul>
+<h2>一句话总判断</h2>
+<p>证据概况：收录 47 篇，全文核验 0 篇；标记为线上 A/B 证据 0 篇。</p>
+<p>本期方法面集中在三处：生成式召回继续在SID表示、约束式精确top-K与推理成本上细化；精排侧从结构改进延伸到时间漂移泛化、MoE路由蒸馏与直播/电商场景的扩容；另有LLM智能体直接参与模型迭代（MLE Agents、weight coding）并自报线上增益。需注意全部条目均未做PDF全文核验，多条“已上线/A/B提升”仅为作者摘要自述，且系统级联或离线增益不能替代同一离线表征被多个线上模型复用的Foundation Feature证据。</p>
+</article></main></body></html>
