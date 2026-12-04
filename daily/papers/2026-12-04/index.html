@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜广推论文日报｜2026-12-04 · AI日报</title>
+<meta name="description" content="搜广推论文日报｜2026-12-04，AI日报历史归档。">
+<link rel="canonical" href="https://qiusu989.github.io/ai-daily-pages/daily/papers/2026-12-04/">
+<style>body{background:#f8f5ef;color:#24231f;font:1rem/1.8 system-ui,sans-serif;margin:2rem auto;max-width:66rem;padding:0 1rem}a{color:#9c4328;overflow-wrap:anywhere}pre,table{display:block;overflow:auto}img{max-width:100%}</style>
+</head><body><nav><a href="https://qiusu989.github.io/ai-daily-pages/">返回 AI日报</a></nav>
+<main><article><h1>搜广推论文日报｜2026-12-04</h1>
+<ul>
+<li>P0｜召回｜<a href="https://arxiv.org/abs/2607.26500"><strong>快手</strong>｜Multi-Decoder OneRec: Controllable Generative Retrieval for Multi-Objective Industrial Recommendation</a>：面向工业多目标推荐的生成式召回框架：共享用户上下文与General Decoder，各目标加参数高效LoRA专家，训练用曝光NTP、目标过滤NTP与KL正则策略优化，推理用路由配额与约束束搜索降重叠，并公开Kwai26基准。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2612.04447"><strong>Shopee Pte. Ltd.</strong>｜Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a>：面向工业推荐提出业务可控的判别式自回归重排框架：以动态注意力与可行性掩码建模列表依赖，业务系数与在线控制作为模型输入；统一静态图服务并跨轮缓存投影，ODT降低每轮KV投影与注意力复杂度。摘要报告Shopee PDP的CTR/CVR GAUC提升及六区域线上A/B的订单与GMV增益，并称已全量部署，实践参考价值高。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2612.04678">Meta、University of Pennsylvania、Virginia Polytechnic Institute and State University｜Directed Upstream Learning: Steering Auxiliary Models for Frozen Recommenders</a>：针对下游排序器冻结的场景，提出DUL：以推荐监督作为上游适配方向，并用语义锚与几何锚防止上游过度特化、保留可解码语义与预训练结构；在4种冻结下游与13个数据集上52/52优于仅下游基线，45项优于直接微调，阅读价值高。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2605.17863"><strong>快手</strong>｜DADF: A Distribution-Aware Debiasing Framework for Watch-Time Regression in Recommender Systems</a>：针对观看时长预测在标签空间均值收缩下高估短观看、低估长观看的问题，提出DADF二阶段乘性校正框架，用分组变换稳定长尾校正目标、按时长路由专家并引入辅助互动表征，可即插即用于冻结的一阶段模型；含离线与线上A/B验证，值得优先阅读。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2612.04884">快手、北京邮电大学｜RECAP｜Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation</a>：面向多模态生成式推荐，指出现有推理只按模态生成候选再后期融合、缺少对单个决策的审查；提出RECAP，用一个6.1M参数的有监督修正插件对冻结骨干的输出定位首个分歧，无合法替代时放弃、否则撤销并修复后续后缀，再由原模型重打分并入固定宽度beam。九个设置中互评优于自评，NDCG@10相对提升4.4%-5.7%。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2606.17276">Snap Inc.、韩国科学技术院、成均馆大学等｜IIRG｜Memorization in LLM-Based Generative Recommendation: Observations, Implications, and Improved Training</a>：研究LLM生成式推荐中的一跳记忆化：LLM相对非LLM GR的增益几乎都来自可被训练集一跳转移预测的用户；提出IIRG训练策略，让LLM学习多跳协同关系与主题语义关系，提升非一跳用户效果。对生成式召回训练有参考价值。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2612.04785"><strong>SK Telecom、KAIST</strong>｜CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a>：面向非重叠用户跨域推荐，先用LLM智能体流水线以源域历史生成目标域item推荐构建伪监督，再用CURE以用户级联合归一化耦合域内与跨域梯度，实验含离线与在线A/B点击率提升56%。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2612.05834"><strong>HSE University</strong>｜HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems</a>：论文提出 HAFAR，对 LLM 合成的用户画像偏好声明按用户交互历史审计，结合四类声明分类、逐用户 H-score 与三道门过滤，在合成边进入训练图前筛除不可靠声明。摘要给出 MovieLens-1M 与 Amazon-Books 上缓解流行度上升和长尾覆盖下降的实验，阅读价值在于训练数据侧幻觉控制。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2607.21101">阿里巴巴、中国人民大学｜Can Generative Recommendation Reach Cold Items? A Temporal Perspective on Semantic-ID Generation</a>：论文在绝对时间协议下重新审视基于Semantic-ID的生成式推荐，分离已见与未见目标，通过seen/unseen命中分析、冷度分类与oracle前缀探测，诊断token级冷启物品可达性，并将SID生成解释为分层语义分桶。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2607.24862">快手、中国人民大学｜KuaiLive-M3: A Multi-Modal, Multi-Domain, and Multi-Feedback Dataset for Live Streaming Recommendation</a>：构建快手直播推荐数据集KuaiLive-M3，含约21938用户、3500万直播交互与1.11亿短视频交互，并提供约8800万带时间戳的分段多模态嵌入和25403条问卷反馈；据此建立跨域推荐、直播高光预测和问卷增强推荐三个基准。阅读价值在于提供贴近真实直播场景的多模态与显式反馈评测资源。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2612.05551">Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval</a>：论文提出比特感知缩放框架，联合建模嵌入维度、量化精度、模型与语料规模及索引预算，分析固定内存预算下维度与精度的取舍，并给出有效表示容量加低比特失真下限的分解，预测高维低精度何时优于低维高精度。</li>
+<li>P1｜LLM 增强与对话推荐｜<a href="https://arxiv.org/abs/2611.11010"><strong>Yellow.ai</strong>｜Lightfoot: Graph Retrieval-Augmented Generation with Exact, Model-Free Document Deletion</a>：提出 Lightfoot，一种无需查询时模型调用、支持精确模型无关文档删除的 GraphRAG 系统，实体与链接由段落抽取确定性生成并带块级溯源；在多个多跳问答集上与 HippoRAG 2 竞争力相当，价值在于查询成本、索引成本与删除成本。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2611.25288"><strong>Meta</strong>｜FI-ITEP｜Intelligent Embedding Pruning for Large-Scale Recommendation Models</a>：针对大规模推荐模型稀疏embedding层内存压力，用特征重要性指导分表剪枝比例，替代按表大小设定的启发式比例，在三个大规模模型上降低总内存并在DLRM上复现趋势，为工业embedding剪枝的资源与成本权衡提供实践参考。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.04890">RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation</a>：针对推荐模型扩大宽度和深度时embedding矩阵秩塌缩、表征能力下降的问题，提出可堆叠模块RoBlock，结合rank-1更新归一化的谱重平衡、基于HSIC的embedding解耦器和逐字段多头路由的embedding再生，在块内实现多重embedding收益，并给出缓解宽度与深度塌缩的充分条件及实验验证。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2606.02737"><strong>苏黎世大学</strong>｜Attention Calibration for Position-Fair Dense Retrieval</a>：针对稠密检索将段落压缩为单向量时早期内容主导、后段相关片段检索变差的位置偏置，提出带强度系数的注意力校准及其保留池化token自注意力质量的变体，并给出低显存高效实现；在PosIR多语言多领域基准上降低位置敏感度并小幅提升nDCG@10，通用检索基本不变，索引期完成不增加查询延迟。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2611.27910">Microsoft｜Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search</a>：提出用决策列构建可解释嵌入：每列存储小型决策模型对自然语言问题的校准回答，相似度可精确分解到问题级。用于实体匹配与搜索召回，可与稠密检索互补并支持按语义属性过滤，阅读价值在于可审计召回通道设计。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2612.05912"><strong>上海交通大学</strong>｜The Price of Decoupling Recommendation and Exploration in Hybrid Policy Identification</a>：研究固定置信度epsilon-最优策略识别中推荐与探索解耦的代价，刻画部分覆盖表格MDP上在线回合复杂度的sqrt(L)尺度，证明解耦代价上界并提出无参AS-U-MIR算法与55,500条轨迹实验，偏理论学习价值。</li>
+</ul>
+</article></main></body></html>
