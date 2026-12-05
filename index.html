@@ -28,6 +28,7 @@
   --sans: Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "Source Code Pro", Menlo, Consolas, monospace;
   --shell-pad: 42px;
+  --shell-max: 1106px; /* 1020px reader + 42px pad each side + 1px borders */
   --shadow: 0 2px 8px #203a501f;
   color-scheme: light;
 }
@@ -49,7 +50,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .shell {
-  max-width: min(1440px, calc(100% - 48px));
+  max-width: min(var(--shell-max), calc(100% - 48px));
   margin: 24px auto;
   padding: 0 var(--shell-pad);
   background: var(--paper);
@@ -286,8 +287,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 1500px) {
   .shell { margin-top: 32px; }
 }
-@media (max-width: 1240px) {
-  .shell { --shell-pad: 28px; max-width: calc(100% - 32px); margin: 16px auto; }
+@media (max-width: 1160px) {
+  .shell { --shell-pad: 28px; max-width: min(var(--shell-max), calc(100% - 32px)); margin: 16px auto; }
 }
 @media (max-width: 960px) {
   .reader { display: flex; flex-direction: column; width: 100%; max-width: 760px; min-width: 0; margin: 0 auto; padding-top: 16px; }
