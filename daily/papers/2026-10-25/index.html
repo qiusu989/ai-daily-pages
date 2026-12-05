@@ -1,12 +1,517 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5f3">
 <title>搜广推论文周报｜2026-10-25 · AI日报</title>
 <meta name="description" content="搜广推论文周报｜2026-10-25，AI日报历史归档。">
 <link rel="canonical" href="https://qiusu989.github.io/ai-daily-pages/daily/papers/2026-10-25/">
-<style>body{background:#f8f5ef;color:#24231f;font:1rem/1.8 system-ui,sans-serif;margin:2rem auto;max-width:66rem;padding:0 1rem}a{color:#9c4328;overflow-wrap:anywhere}pre,table{display:block;overflow:auto}img{max-width:100%}</style>
-</head><body><nav><a href="https://qiusu989.github.io/ai-daily-pages/">返回 AI日报</a></nav>
-<main><article><h1>搜广推论文周报｜2026-10-25</h1>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5f3;
+  --paper: #ffffff;
+  --ink: #1b1d1a;
+  --text: #33362f;
+  --muted: #6a6e66;
+  --faint: #72766e;
+  --line: #e4e5e0;
+  --line-strong: #d3d5ce;
+  --accent: #1f4f4a;
+  --accent-soft: #eef3f1;
+  --p0: #8c3e34;
+  --p0-bg: #f8eeeb;
+  --p1: #1f4f4a;
+  --p1-bg: #eef3f1;
+  --p2: #5c615a;
+  --p2-bg: #f1f2f0;
+  --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", "PMingLiU", serif;
+  --mono: ui-monospace, "SFMono-Regular", "Source Code Pro", Menlo, Consolas, monospace;
+  --shadow: 0 1px 2px rgba(27, 29, 26, 0.04), 0 16px 40px rgba(27, 29, 26, 0.04);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+::selection { background: #d5e4df; color: var(--ink); }
+:focus-visible { outline: 2px solid #8aada6; outline-offset: 3px; }
+
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 28px 88px;
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+}
+.brand {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+.today {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.task-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin: 28px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.task-card {
+  position: relative;
+  min-height: 0;
+  padding: 8px 0 14px;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 0;
+}
+.task-card.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--ink);
+}
+.task-name {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.task-card:hover .task-name,
+.task-card.active .task-name { color: var(--ink); }
+.task-count {
+  display: block;
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.static-index { margin: 14px 0 0; }
+.static-index summary {
+  width: max-content;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.static-index summary:hover { color: var(--ink); }
+.static-index ul {
+  max-height: 220px;
+  margin: 10px 0 0;
+  padding: 12px 16px 12px 22px;
+  overflow: auto;
+  column-width: 260px;
+  column-gap: 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  list-style: disc;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.static-index li { break-inside: avoid; margin: 5px 0; }
+.static-index a {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+.static-index a:hover { color: var(--accent); }
+
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  column-gap: 28px;
+  row-gap: 12px;
+  align-items: start;
+  margin-top: 22px;
+}
+.report-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 14px;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+.current-file {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.raw-label {
+  flex: none;
+  color: var(--faint);
+  font-size: 12px;
+}
+.raw-label::before { content: "·"; margin-right: 14px; color: var(--line-strong); }
+.paper {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  padding: 48px 52px 64px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.archive-rail {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  max-height: calc(100vh - 40px);
+  padding: 2px 2px 20px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.rail-title {
+  margin: 2px 8px 10px;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.archive-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.archive-item:hover { background: #eceee9; }
+.archive-item.active { background: var(--accent-soft); }
+.archive-date {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.archive-item.active .archive-date { color: var(--accent); }
+.archive-name {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty {
+  padding: 72px 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.markdown {
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  color: var(--ink);
+  font-weight: 600;
+  line-break: strict;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+.markdown h1 {
+  margin: 0 0 8px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 32px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.markdown h2 {
+  margin: 52px 0 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 22px;
+  line-height: 1.4;
+}
+.markdown h1 + h2 {
+  margin-top: 26px;
+  padding-top: 0;
+  border-top: 0;
+}
+.markdown h3 {
+  margin: 34px 0 12px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.markdown h3 a { color: inherit; text-decoration: none; }
+.markdown h3 a:hover { color: var(--accent); }
+.markdown p { margin: 14px 0; }
+.markdown ul,
+.markdown ol { margin: 12px 0 18px; padding-left: 1.3em; }
+.markdown li { margin: 7px 0; }
+.markdown li::marker { color: #c5c8c0; }
+.markdown a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: rgba(31, 79, 74, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.markdown a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.markdown strong { color: var(--ink); font-weight: 650; }
+.markdown blockquote {
+  margin: 22px 0;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--muted);
+  background: none;
+}
+.markdown code {
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  background: #f3f4f1;
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+.markdown pre {
+  overflow: auto;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f8f6;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.markdown pre code { padding: 0; background: none; color: inherit; font-size: 13px; }
+.markdown table {
+  display: block;
+  width: 100%;
+  overflow: auto;
+  margin: 18px 0;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.markdown th,
+.markdown td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.markdown th { color: var(--ink); font-weight: 600; background: #f7f8f6; }
+.markdown img { max-width: 100%; height: auto; }
+.markdown hr { margin: 36px 0; border: 0; border-top: 1px solid var(--line); }
+
+.markdown .field-label { margin: 26px 0 4px; }
+.markdown h3 + .field-label { margin-top: 14px; }
+.markdown .field-label strong,
+.markdown .field-primary strong {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.markdown .field-label + * { margin-top: 6px; }
+.markdown .field-primary { margin-top: 22px; }
+.markdown .field-primary + p {
+  margin: 8px 0 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.85;
+}
+.markdown h3 + .field-primary { margin-top: 14px; }
+.markdown .field-row {
+  position: relative;
+  margin: 8px 0;
+  padding-left: 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.85;
+}
+.markdown .field-row::before { content: none; }
+.markdown .field-row strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: inherit;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.markdown h3 + .field-row { margin-top: 12px; }
+
+.markdown .reading-list { margin-top: 8px; padding-left: 0; list-style: none; }
+.markdown li.reading-item {
+  margin: 0;
+  padding: 20px 0 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  list-style: none;
+  line-height: 1.65;
+  scroll-margin-top: 24px;
+}
+.markdown li.reading-item:first-child { padding-top: 6px; }
+.markdown li.reading-item > p { margin: 0; color: var(--faint); }
+.markdown li.reading-item > a,
+.markdown li.reading-item > p > a {
+  color: var(--ink);
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+}
+.markdown .reading-break { display: block; height: 5px; }
+.markdown li.reading-item > a:hover,
+.markdown li.reading-item > p > a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.markdown .reading-summary {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+.markdown .reading-priority,
+.markdown .reading-category {
+  display: inline-block;
+  margin: 0 0.2em 0 0;
+  padding: 0 0.45em;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 10%, #fff);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.75;
+  vertical-align: 1px;
+}
+.markdown .reading-priority[data-priority="P0"] { color: var(--p0); background: var(--p0-bg); }
+.markdown .reading-priority[data-priority="P1"] { color: var(--p1); background: var(--p1-bg); }
+.markdown .reading-priority[data-priority="P2"] { color: var(--p2); background: var(--p2-bg); }
+.markdown .paper-institution {
+  display: inline;
+  padding: 0 0.38em;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.75em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.7;
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (max-width: 1100px) {
+  .shell { max-width: none; padding: 28px 22px 64px; }
+  .reader { display: block; margin-top: 18px; }
+  .archive-rail { display: none; }
+  .report-meta { margin: 0 0 12px; }
+  .paper { padding: 40px 8vw 56px; }
+}
+
+@media (max-width: 760px) {
+  .shell { padding: 22px 16px 48px; }
+  .brand { font-size: 24px; }
+  .today { padding-bottom: 0; font-size: 13px; }
+  .task-tabs { gap: 0 20px; margin-top: 22px; }
+  .task-card { padding: 8px 0 12px; }
+  .task-name { font-size: 14px; }
+  .report-meta { margin: 0 0 12px; }
+  .paper { padding: 26px 18px 40px; border-radius: 12px; }
+  .markdown { font-size: 16.5px; line-height: 1.82; }
+  .markdown h1 { margin-bottom: 6px; padding-bottom: 16px; font-size: 23px; }
+  .markdown h2 { margin-top: 40px; padding-top: 18px; font-size: 20px; }
+  .markdown h3 { margin-top: 28px; font-size: 17px; }
+  .markdown .field-primary + p { font-size: 16.5px; }
+  .static-index ul { column-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.edition { max-width: 880px; }
+.edition-nav { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.edition-home { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+.edition-home:hover { text-decoration: underline; }
+.edition .markdown { overflow-wrap: anywhere; }
+.edition .markdown :is(h1, h2, h3) { word-break: normal; }
+@media (max-width: 760px) {
+  .edition-nav { margin-bottom: 14px; padding-bottom: 4px; }
+}
+</style>
+</head><body><div class="shell edition">
+<nav class="edition-nav" aria-label="日报导航"><a class="edition-home" href="https://qiusu989.github.io/ai-daily-pages/">← 返回 AI日报</a></nav>
+<main class="paper"><article class="markdown"><h1>搜广推论文周报｜2026-10-25</h1>
 <h2>与上周相比</h2>
 <ul>
 <li>本期新增：生成式召回工业闭环集中出现，AGR（快手搜索，7天A/B、35ms、相关度+0.205%）、SPAR（优酷首页，7天A/B、播放转化+3.38%）、WeGR（6周A/B、订单+2.539%且粗排候选-38.10%）、PAIR（LinkedIn，CTR+7.5%）均为primary新增。</li>
@@ -1931,4 +2436,5 @@
 <h2>一句话总判断</h2>
 <p>证据概况：收录 43 篇，全文核验 21 篇；标记为线上 A/B 证据 5 篇。</p>
 <p>本期最硬的信号来自生成式召回的工业闭环：AGR把异构特征做成按需调用的工具、SPAR用逐步记忆读取加前缀负载均衡、WeGR在替换多路召回后同时给出订单/CTR/CVR增益与粗排候选-38.10%、PAIR用曝光条件偏好对齐首阶段检索，四条线都给出线上A/B与成本或延迟口径，竞争点已明显从离线HR转向候选量、延迟与替换级联代价。方法层面，SID相关研究继续被拆成可达性/前缀负载/训练与服务分布一致性（OneChord、SRBQ）、解码期特征注入（AGR、SPAR）和超长序列预算（ECHO）几个独立课题。需注意：本期PDF核验与线上A/B是两个独立维度，WeGR、SPAR、AGR等的线上数字均为作者自报单平台结果，WhisperRec v4已删除原线上收益声明，不宜把任何单一自报增益当作行业定论。</p>
-</article></main></body></html>
+</article></main>
+</div></body></html>
