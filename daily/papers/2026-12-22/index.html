@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6630b2">
+<title>搜广推论文日报｜2026-12-22 · AI日报</title>
+<meta name="description" content="搜广推论文日报｜2026-12-22，AI日报历史归档。">
+<link rel="canonical" href="https://qiusu989.github.io/ai-daily-pages/daily/papers/2026-12-22/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f5f1f8;
+  --paper: #fff;
+  --panel: #f8fbfd;
+  --tint: #f5f2fb;
+  --hover: #eaf1f7;
+  --ink: #182a3c;
+  --prose: #2b4051;
+  --muted: #596579;
+  --accent: #6630b2;
+  --accent-hover: #4b1d89;
+  --accent-border: #b39ad9;
+  --rule: #e2e6ec;
+  --control: #cfdbe6;
+  --p0: #a53549;
+  --p0-bg: #f8eef1;
+  --p1: #6630b2;
+  --p1-bg: #f5f2fb;
+  --p2: #596579;
+  --p2-bg: #f3f6f8;
+  --sans: Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Source Code Pro", Menlo, Consolas, monospace;
+  --shell-pad: 42px;
+  --shell-max: 1106px; /* 1020px reader + 42px pad each side + 1px borders */
+  --shadow: 0 2px 8px #203a501f;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--canvas); }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: #e6d9f4; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.shell {
+  max-width: min(var(--shell-max), calc(100% - 48px));
+  margin: 24px auto;
+  padding: 0 var(--shell-pad);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 12px 22px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 800;
+  font-weight: 780;
+  letter-spacing: -1.6px;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark:hover { color: var(--accent-hover); }
+.masthead-tagline {
+  display: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.today {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.task-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.task-card {
+  position: relative;
+  padding: 14px 0 12px;
+  text-align: left;
+}
+.task-card.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.task-name {
+  display: block;
+  color: var(--prose);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.task-card:hover .task-name,
+.task-card.active .task-name { color: var(--accent); }
+.task-count {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.static-index { max-width: 1020px; margin: 0 auto 40px; }
+.static-index summary {
+  width: max-content;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+.static-index summary::-webkit-details-marker { display: none; }
+.static-index summary:hover { color: var(--accent); }
+.static-index ul {
+  max-height: 240px;
+  margin: 10px 0 0;
+  padding: 8px;
+  overflow: auto;
+  column-width: 280px;
+  column-gap: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--tint);
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+}
+.static-index li { break-inside: avoid; margin: 0; }
+.static-index a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: var(--prose);
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.static-index a:hover { background: var(--paper); color: var(--accent); }
+
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 40px;
+  align-items: start;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 26px 0 24px;
+}
+.article-column { min-width: 0; }
+.paper { min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 2px 0 4px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.current-file { min-width: 0; overflow-wrap: anywhere; }
+.raw-label { flex: none; color: var(--muted); font-size: 13px; }
+.raw-label::before { content: "·"; margin-right: 12px; color: var(--control); }
+.empty { padding: 72px 12px; color: var(--muted); font-size: 15px; text-align: center; }
+
+.archive-rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  max-height: calc(100vh - 48px);
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+  justify-self: end;
+}
+.rail-title {
+  margin: 0;
+  padding: 8px 8px 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.archive {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+}
+.archive-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 1px;
+  padding: 7px 8px;
+  border-radius: 4px;
+  text-align: left;
+}
+.archive-item:hover { background: var(--tint); }
+.archive-item:hover .archive-date { color: var(--accent); }
+.archive-item.active {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.archive-date {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.archive-item.active .archive-date { color: var(--accent); font-weight: 650; }
+.archive-name {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-footer {
+  margin: 8px calc(-1 * var(--shell-pad)) 0;
+  padding: 28px var(--shell-pad) 32px;
+  border-radius: 0 0 23px 23px;
+  background: #0a0a0a;
+  color: #efeaf6;
+}
+.footer-brand {
+  font-size: 22px;
+  font-weight: 800;
+  font-weight: 780;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+.site-footer p {
+  max-width: 640px;
+  margin: 8px 0 0;
+  color: #c8c4d0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+@media (min-width: 1100px) {
+  .masthead-tagline { display: inline; margin-left: auto; }
+  .today { margin-left: 18px; }
+}
+@media (min-width: 1500px) {
+  .shell { margin-top: 32px; }
+}
+@media (max-width: 1160px) {
+  .shell { --shell-pad: 28px; max-width: min(var(--shell-max), calc(100% - 32px)); margin: 16px auto; }
+}
+@media (max-width: 960px) {
+  .reader { display: flex; flex-direction: column; width: 100%; max-width: 760px; min-width: 0; margin: 0 auto; padding-top: 16px; }
+  .archive-rail {
+    order: -1;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 6px;
+    padding: 0 0 12px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .rail-title { flex: none; padding: 0; }
+  .archive { display: flex; flex: 1 1 auto; min-width: 0; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
+  .archive-item { width: auto; flex: 0 0 auto; margin: 0; }
+  .archive-name { display: none; }
+}
+@media (max-width: 760px) {
+  .shell { --shell-pad: 18px; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .wordmark { font-size: 28px; letter-spacing: -1.2px; }
+  .masthead { gap: 10px; padding: 16px 0; }
+  .today { font-size: 13px; }
+  .task-tabs { gap: 0 18px; }
+  .task-card { padding: 12px 0 10px; }
+  .task-name { font-size: 14px; }
+  .static-index ul { column-width: 100%; }
+  .site-footer { border-radius: 0; }
+  .reader { padding-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.markdown {
+  color: var(--prose);
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.markdown :is(h1, h2, h3) {
+  color: var(--ink);
+  font-weight: 700;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: pretty;
+}
+.markdown h1 {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(30px, 3.1vw, 42px);
+  font-weight: 700;
+  font-weight: 730;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.markdown h2 {
+  margin: 1.65em 0 0.55em;
+  padding: 0;
+  border: 0;
+  font-size: 28px;
+  font-weight: 700;
+  font-weight: 690;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+.markdown h1 + h2 { margin-top: 1.15em; }
+.markdown h3 {
+  margin: 1.4em 0 0.45em;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.markdown p { margin: 1.05em 0; }
+.markdown ul,
+.markdown ol { margin: 0.8em 0 1.1em; padding-left: 1.35em; }
+.markdown li { margin: 0.4em 0; }
+.markdown li::marker { color: var(--accent-border); }
+.markdown a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.markdown a:hover { color: var(--accent-hover); text-decoration-color: var(--accent); }
+.markdown strong { font-weight: 650; }
+.markdown h3 a,
+.markdown li.reading-item > a,
+.markdown li.reading-item > p > a {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.markdown h3 a:hover,
+.markdown li.reading-item > a:hover,
+.markdown li.reading-item > p > a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 3px;
+}
+.markdown blockquote {
+  margin: 1.4em 0;
+  padding: 0.1em 0 0.1em 16px;
+  border-left: 3px solid var(--accent-border);
+  color: var(--muted);
+}
+.markdown code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+.markdown pre {
+  overflow: auto;
+  margin: 1.2em 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  line-height: 1.6;
+}
+.markdown pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.markdown table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  margin: 1.2em 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.markdown th,
+.markdown td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.markdown th { color: var(--ink); font-weight: 650; background: var(--panel); }
+.markdown img { max-width: 100%; height: auto; }
+.markdown hr { margin: 2em 0; border: 0; border-top: 1px solid var(--rule); }
+
+.markdown .field-label { margin: 22px 0 4px; }
+.markdown h3 + .field-label { margin-top: 12px; }
+.markdown .field-label strong,
+.markdown .field-primary strong {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.markdown .field-label + * { margin-top: 6px; }
+.markdown .field-primary { margin-top: 20px; }
+.markdown .field-primary + p {
+  margin: 8px 0 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--prose);
+  font-size: 18px;
+  line-height: 1.78;
+}
+.markdown h3 + .field-primary { margin-top: 12px; }
+.markdown .field-row { margin: 8px 0; color: var(--prose); font-size: 18px; line-height: 1.78; }
+.markdown .field-row::before { content: none; }
+.markdown .field-row strong { color: var(--ink); font-size: inherit; font-weight: 650; letter-spacing: 0; }
+.markdown h3 + .field-row { margin-top: 12px; }
+
+.markdown .reading-list { margin-top: 8px; padding-left: 0; list-style: none; }
+.markdown li.reading-item {
+  margin: 0;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+  line-height: 1.65;
+  scroll-margin-top: 24px;
+}
+.markdown li.reading-item:first-child { padding-top: 4px; }
+.markdown li.reading-item > p { margin: 0; color: var(--prose); }
+.markdown .reading-break { display: block; height: 6px; }
+.markdown .reading-summary {
+  margin-top: 8px;
+  color: var(--prose);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+.markdown .reading-priority,
+.markdown .reading-category {
+  display: inline-block;
+  margin: 0 0.28em 0 0;
+  padding: 0 0.48em;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  vertical-align: 1px;
+  text-decoration: none;
+}
+.markdown .reading-priority[data-priority="P0"] { color: var(--p0); background: var(--p0-bg); }
+.markdown .reading-priority[data-priority="P1"] { color: var(--p1); background: var(--p1-bg); }
+.markdown .reading-priority[data-priority="P2"] { color: var(--p2); background: var(--p2-bg); }
+.markdown .reading-category {
+  color: var(--muted);
+  background: var(--panel);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.markdown .paper-institution {
+  display: inline;
+  padding: 0.05em 0.42em;
+  border-radius: 4px;
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.65;
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (max-width: 760px) {
+  .markdown { font-size: 17px; line-height: 1.75; }
+  .markdown h1 { font-size: clamp(28px, 8vw, 34px); }
+  .markdown h2 { margin-top: 1.4em; font-size: 24px; }
+  .markdown h3 { margin-top: 1.25em; font-size: 19px; }
+  .markdown h3 a,
+  .markdown li.reading-item > a,
+  .markdown li.reading-item > p > a,
+  .markdown .field-primary + p { font-size: 17px; }
+  .markdown .reading-summary { font-size: 16.5px; }
+}
+
+/* Archive edition. Chrome is the back link; the article markup below is generated. */
+.edition-nav {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 0 0;
+  border: 0;
+}
+.edition-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.edition-home:hover { color: var(--accent); }
+.edition .markdown li > a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.edition .markdown li > a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 3px;
+}
+.edition .paper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2px 0 72px;
+}
+.edition .markdown h1 {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.edition .markdown { overflow-wrap: anywhere; }
+.edition .markdown :is(h1, h2, h3) { word-break: normal; }
+@media (max-width: 760px) {
+  .edition-nav { margin-bottom: 0; padding: 14px 0 0; }
+  .edition .paper { padding-bottom: 48px; }
+  .edition .markdown h1 { margin-bottom: 14px; padding-bottom: 14px; }
+}
+</style>
+</head><body><div class="shell edition">
+<nav class="edition-nav" aria-label="日报导航"><a class="edition-home" href="https://qiusu989.github.io/ai-daily-pages/">← 返回 AI日报</a></nav>
+<main class="paper"><article class="markdown"><h1>搜广推论文日报｜2026-12-22</h1>
+<ul>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2612.35210">快手、香港大学｜From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a>：面向生成式推荐长期用户参与度，提出后训练框架S2T-PO，将页面级长期价值沿SID token路径分配信用，避免对成功/失败页面所有token同权打分。含KuaiSim、Agent4Rec实验与快手线上A/B及全量部署，实践价值高。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2612.34300"><strong>快手</strong>｜UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a>：提出UniMixer-V2，用归一化nUniMixer框架放松混合矩阵约束，并以nUniMixer-Seq在单模块内协同扩展特征交互与序列建模；UI-nUniMixer-Seq共享用户侧计算，DAHM实现全局逐元素混合。快手线上验证了QPS、效率与业务收益，排序建模实践价值高。</li>
+<li>P0｜精排与排序｜<a href="https://arxiv.org/abs/2612.34227">Meta｜Direct Preference Optimization｜Preference Optimization for LLM-Native Music Recommendation</a>：以Llama-3.2-3B为骨干，将下一首音乐推荐转为离散Semantic ID自回归生成，并在工业平台上比较DPO、GRPO、SDPO三种后训练方案，发现仅DPO优于SFT且训练成本更低，适合稀疏奖励生成式推荐阅读。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2611.02457">香港理工大学、Nanyang Technological University｜MUSE｜Multi-Teacher Reasoning Distillation for LLM Recommendation with Self-Exploration</a>：提出MUSE自适应推理蒸馏框架：用多教师LLM构建推理池并通过学生自探索扩充；以RGUA按目标物品全目录归一化排名提升评估轨迹效用，结合双层对比学习训练生成器与推荐编码器。三个数据集显示有效性。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.34193"><strong>中国科学院大学</strong>｜DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation</a>：提出DualSpec，在压缩文本嵌入前用线性教师学习有向物品关系，并蒸馏到神经学生以建模物品影响随上下文的变化，另设DualSpec-Lite。可作序列推荐语义表征与长尾分析的阅读参考。</li>
+<li>P1｜粗排与预排序｜<a href="https://arxiv.org/abs/2612.31943"><strong>Amazon</strong>｜pool-and-resample｜Scaling Sequential Recommendation to Large Catalogs via Importance-Resampled Negatives</a>：针对百万级目录下全softmax训练昂贵的序列推荐，提出pool-and-resample：先对大规模候选池打分不回传，再用重要性重采样取负样本训练；并给出rank-band采样提案兼顾覆盖与困难负例。两个电商数据集上Recall@20优于调优gBCE，训练时间不足全softmax四分之一。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.31572"><strong>Mohamed bin Zayed University of Artificial Intelligence</strong>｜Tare｜Search-Budget Parity Auditing for AutoResearch in Recommender Systems</a>：提出Tare，从运行轨迹读取基线与方法的搜索预算，按方法预算重评基线，并将声称增益拆为审计增益、调参缺口与报告差距；在MovieLens-1M上，20次试验的不对称搜索即可带来2.48至3.20 NDG@10增益，审计后降至0.17内，12个跨族正向结论仅4个幸存。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2612.34367">哈尔滨工业大学｜DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation</a>：面向推理式生成推荐中序列级优势广播导致层级SID信用冲突的问题，提出DG-HCA，用约束Beam Search检索反馈在推理轨迹级与SID动作级做信用分解，并加入Target-Path Recovery监督；对强化学习对齐结构化生成有参考价值。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2610.24481">Google、Independent Researcher、University of California, Irvine等｜DuoLM: Fast and Effective Personalized Recommendation with Language Models</a>：提出 DuoLM：编码LLM离线生成可复用紧凑物品表示，个性化排序LLM结合用户历史与反馈进行推荐，端到端训练并采用教师蒸馏；运行时用虚拟token ID、共享历史计算与CUDA Graph加速。单张H100约每秒2.64万候选打分，约为教师模型vLLM吞吐的60倍，推荐质量与专家教师相当。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2604.26427"><strong>电子科技大学、西南财经大学</strong>｜CARD: Non-Uniform Quantization of Visual Semantic Unit for Generative Recommendation</a>：针对生成式推荐两阶段监督不足与码本不均衡，提出CARD：构建融合文本、视觉与协同信号的视觉语义单元，并用可学习可逆非均匀变换的NU-RQ-VAE缓解语义分布偏斜，提升码本利用率与量化精度；非均匀变换模块可插拔，值得关注SID构建。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.31426"><strong>Bogazici University</strong>｜WIRE: Enriching Knowledge-Aware Recommenders with an Externally Sourced LLM Channel</a>：WIRE 从六个公共 Web 服务解析每个目录物品，并用视觉语言模型描述封面或海报，构建外部来源的 LLM 表示通道，在知识感知与无知识图两类 GNN 骨干上检验。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2612.35385"><strong>中南大学</strong>｜Exploiting Complementary Item Information for Generative Recommendation</a>：针对单一语义ID难以刻画多样物品关系、量化会损失细粒度信息的问题，提出CVGR²框架：用多个独立构建的SID视图与稠密表征互补，经交替时序-视图交互联合建模，重排器融合生成证据与直接学习的物品相关性；并提出先学习后融合（LBF）训练策略，缓解易学信号压制其他路径。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.33965"><strong>Stevens Institute of Technology、Worcester Polytechnic Institute、Binghamton University</strong>｜outcome-separated like rates｜Beat It, Then Like It: What Online Ratings Tell Users Who Might Fail</a>：以《超级马力欧创作家2》2.903亿次游玩与2750万条评论为数据，研究成功/失败结果如何扭曲用户评分；提出按结果分离的点赞率并按用户完成概率条件化，缓解结果构成偏差、降低校准误差并改进Top-N推荐。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2608.26579">Preference Flow Matching with Spectral Factorization for Micro-video Recommendation</a>：针对微视频推荐中帧序列被压缩为单一表示、扩散/流匹配推荐仅用粗粒度行为上下文的问题，提出PrismRec：用光谱语义分解SSF在时间频域分离静态语义与动态因子，再用上下文校准偏好匹配CPM按用户敏感度加权并注入结构化条件；四个数据集上优于SOTA基线，推理开销与峰值显存最低。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2612.31790"><strong>Meta</strong>｜DiffROS｜Diffusion Generative Retrieval of Ordered Slates</a>：提出DiffROS，将扩散去噪从单物品ID层级改为整条有序列表的画布，每一ID层级并行预测所有位置并条件于请求与较低层级。作者指出常规离线目标对物品可加，边际排序即可最优；实验显示共享首层码时重建目标更优，百位列表3轮修复12次前向即可恢复更多目标，但前10不如自回归；解码深度不随列表长度增长。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.28814">香港理工大学、LIGHTSPEED、香港中文大学等｜FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation</a>：构建FaithProfile-Bench基准，含10个LLM在3个公开数据集上生成的1,021份用户画像及主张级证据标注和五类错误分类，区分静态描述与时序忠实性；实验显示现有评测器迁移较差，提出CTF反事实时序评测器，为画像忠实性诊断提供测试平台。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2609.37311"><strong>香港理工大学、南洋理工大学</strong>｜ReMem: Rethinking Perception and Memory in Long-Context Recommendation Agents</a>：提出用户侧推荐代理ReMem：用商品页截图与OCR替代解析原始HTML，并以分块顺序更新的有界动态记忆处理超长用户历史，配合多记忆GRPO训练记忆更新器；在三组Amazon数据集与检索后协议上评估搜索、排序与判断任务。</li>
+<li>P1｜生成式召回｜<a href="https://arxiv.org/abs/2612.32363"><strong>Qdrant</strong>｜Constella: Reducing the Cost of Dense Retrieval on a Frozen Index</a>：面向冻结索引的稠密检索成本问题，训练Constella Nano（更小Transformer）与Constella Zero（查表生成查询向量）两个查询编码器，复用Stella索引并可按请求选择编码器，给出用标注查询判断低成本编码器是否够用的评估流程。</li>
+<li>P1｜召回｜<a href="https://arxiv.org/abs/2612.34130"><strong>复旦大学</strong>｜Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation</a>：针对长期未活跃用户回访后的漏召问题，比较目标商品与全目录在质心相似度、密度相似度和热度上的表现，定义被阻断与可达目标，并检验权重融合、表示更新能否提升Hit@10，为召回诊断提供思路。</li>
+<li>P1｜精排与排序｜<a href="https://arxiv.org/abs/2612.34311">京东、中国科学院自动化研究所｜MemVista: Domain-Adaptive User Memory Evolution for LLM Recommendation Agents</a>：MemVista 从推荐错误中自动学习记忆 facet，用其配置证据抽取与画像合成，推荐提示固定且不接收 facet。在 12 个领域、6 个骨干上验证内容选择的价值，并做长度受控的盲测记忆交换实验。</li>
+<li>P1｜出价与竞价机制｜<a href="https://arxiv.org/abs/2612.32604"><strong>麻省理工学院</strong>｜MonoFTRL｜Optimal Ex-Post Monotone Allocation in Adversarial Multi-Armed Bandits</a>：研究带后验单调性约束的对抗多臂老虎机，每臂有固定出价，目标最大化出价加权累计奖励。提出MonoFTRL，结合随机重要性加权奖励估计器与改进Tsallis正则化器，给出O(√(kT log(2k)))的最优级遗憾界。</li>
+<li>P1｜偏差与校准｜<a href="https://arxiv.org/abs/2605.18509">Sony Group Corporation、Hanjuku-kaso, Co., Ltd.、Institute of Science Tokyo等｜PONA｜Offline Contextual Bandits in the Presence of New Actions</a>：针对动作空间新增内容后离线策略学习无法选择新动作的问题，提出利用动作特征的LCPI估计器，并将其与Doubly Robust结合为PONA，通过权重调节新旧动作选择比例；实验显示PONA能有效选择新动作并维持整体策略性能。</li>
+<li>P2｜召回｜<a href="https://arxiv.org/abs/2612.09108">EQUIP｜Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective</a>：从优化条件视角重新审视图协同过滤中的固定传播器，提出PCO理论刻画其诱导的排序间隔、早期梯度压力与比较几何，并据此设计无额外可训练参数、即插即用的传播器EQUIP。在四个公开基准上验证理论预测，改善优化条件与收敛，减弱曝光-梯度耦合。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2612.32797"><strong>香港大学</strong>｜How Many Training Runs Are Enough? Certifying Group-Disparity Decisions in Stochastic Recommenders</a>：针对推荐系统重训练随机性导致群体差异结论不稳的问题，提出审计方法：在同一次训练内比较群体，仅当同时置信区域中所有均值风险向量都支持预设结论时才认证；用试点运行规划独立审计，分Certified有限样本保证与Guarded经验校准两种方式。适合关注公平性评测严谨性的读者。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2612.34647"><strong>新加坡社会科学大学、新加坡管理大学</strong>｜AdaptTour｜Real-Time Adaptive Tour Recommendation with Agentic AI</a>：AdaptTour 是出发后持续重规划的智能体式旅行推荐系统：融合天气、排队、交通中断、疲劳与文本反馈为上下文快照，触发去抖重规划，锁定已执行前缀并重优化尾部，每轮重申预算、无障碍、成员否决与碳偏好约束；LLM 仅用于候选打分和生成理由，选择、排序、路径与约束检查保持确定性。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2612.32073"><strong>上海交通大学</strong>｜Safe Policy Selection: When to Stop and What It Costs</a>：研究在每回合风险限制下搜索固定策略库：将候选测试与已知安全回退回合结合，用持续有效的风险界做安全认证与探索（JACE），并给出上下界与优先级分析；PointGoal1上比安全轮询少37%在线回合。</li>
+<li>P2｜精排与排序｜<a href="https://arxiv.org/abs/2612.34332">TRIBE v2｜Neuroforecasting Advertising Liking with Predicted Brain Responses</a>：用脑编码基础模型TRIBE v2从广告刺激直接预测fMRI响应，再用预测的皮层特征预测超500条超级碗广告的受众喜爱度并做样本外逐年预测；通过与冻结的文本、音频、视频骨干特征做容量匹配对照，检验预测脑响应是否带来额外信息，并提供可复用协议。</li>
+</ul>
+</article></main>
+</div></body></html>
